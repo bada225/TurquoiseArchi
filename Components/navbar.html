@@ -1,0 +1,25 @@
+<nav class="fixed top-0 left-0 w-full z-50 bg-black/20 backdrop-blur-md flex justify-between items-center p-4 md:px- border-b border-white/10">
+    <div>
+        <a href="#" class="text-2xl font-bold tracking-tighter text-white uppercase">
+            TURQUOISE<span class="text-[#ff8c00] italic">ARCHI</span>
+        </a>
+    </div>
+
+    <ul class="hidden md:flex gap-10">
+        <li><a href="index.html" class="hover:text-[#ff8c00] transition-colors duration-300 font-bold tracking-widest text-[13px] uppercase text-white ">Home</a></li>
+        <li><a href="projet.html" class="hover:text-[#ff8c00] transition-colors duration-300 font-bold tracking-widest text-[13px] uppercase text-white ">Projet</a></li>
+        <li><a href="contact.html" class="hover:text-[#ff8c00] transition-colors duration-300 font-bold tracking-widest text-[13px] uppercase text-white ">Contact</a></li>
+    </ul>
+
+    <button id="burger" class="md:hidden text-white focus:outline-none p-2">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+        </svg>
+    </button>
+</nav>
+
+<div id="menu" class="hidden fixed inset-0 bg-black/95 backdrop-blur-xl z-40 flex flex-col items-center justify-center gap-10 text-3xl font-light tracking-widest text-white uppercase transition-all duration-500">
+    <a href="index.html" class="hover:text-[#ff8c00] transition-transform active:scale-90 font-semibold ">Home</a>
+    <a href="projet.html" class="hover:text-[#ff8c00] transition-transform active:scale-90 font-semibold ">Projet</a>
+    <a href="contact.html" class="hover:text-[#ff8c00] transition-transform active:scale-90 font-semibold">Contact</a>
+</div>

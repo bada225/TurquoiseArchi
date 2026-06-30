@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/image/logo.jpeg">
+    <title>TURQUOISE ARCHI | Immersion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+    <style>
+        body { background-color:#ffffff; margin: 0; overflow-x: hidden; }
+        .panel { 
+            position: fixed; 
+            inset: 0; 
+            width: 100%; 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            overflow: hidden; 
+        }
+        .room-title { 
+            font-size: 8vw; 
+            font-weight: 900; 
+            text-transform: uppercase; 
+            letter-spacing: -0.05em; 
+            line-height: 0.8; 
+            z-index: 20; 
+            pointer-events: none; 
+        }
+        .room-img { 
+            position: absolute; 
+            inset: 0; 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover;
+            filter: brightness(0.5); 
+        }
+
+        .reveal-3d {
+            perspective: 1000px;
+        }
+        .counter-box {
+            transform-style: preserve-3d;
+            will-change: transform, opacity;
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <div id="navbar" class="fixed top-0 z-[100] w-full"></div>
+
+    <div id="viewport" class="relative w-full h-screen">
+        <div class="panel z-40" id="entry-section">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000" alt="Façade" class="room-img" id="main-house">
+            <div class="relative z-50 text-center" id="entry-text">
+                <h1 class="text-5xl md:text-7xl font-thin tracking-tighter uppercase mb-4 leading-none">
+                    Bienvenue sur <br> 
+                    <span class="font-black italic">TURQUOISE <span class="text-[#ff8c00]">ARCHI</span></span>
+                </h1>
+                <p class="tracking-[0.5em] text-xs uppercase font-bold text-zinc-400">Scrollez pour entrer</p>
+            </div>
+        </div>
+
+        <div class="panel z-30 opacity-0" id="room-1">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2000" alt="Salon" class="room-img">
+            <div class="room-title text-white">Le <span class="text-orange-500">SALON</span></div>
+            <div class="absolute bottom-20 left-10 md:left-20 max-w-sm z-30">
+                <p class="text-sm text-zinc-300 leading-relaxed border-l-2 border-orange-500 pl-4">
+                    Un espace ouvert de 120m² baigné de lumière naturelle, utilisant du marbre blanc de Carrare et des boiseries en chêne fumé.
+                </p>
+            </div>
+        </div>
+
+        <div class="panel z-20 opacity-0" id="room-2">
+            <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?q=80&w=2000" alt="chambre" class="room-img">
+            <div class="room-title text-white">SUITE <span class="text-[#ff8c00]">MASTER</span></div>
+            <div class="absolute top-20 right-10 md:right-20 max-w-sm z-30 text-right">
+                <p class="text-sm text-zinc-300 leading-relaxed border-r-2 border-[#ff8c00] pr-4">
+                    Une vue panoramique sur l'océan, conçue comme un sanctuaire de sérénité avec domotique invisible.
+                </p>
+            </div>
+        </div>
+    </div>
+
+  
+    
+    <section id="manifeste" class="relative py-40 overflow-hidden bg-white text-black reveal-3d">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-16 items-end">
+                <div class="flex-1 overflow-hidden">
+                    <span class="manifeste-item inline-block px-4 py-1 border border-black text-[10px] font-bold uppercase tracking-[0.4em] mb-10 opacity-0">Manifeste</span>
+                    <h2 class="manifeste-item text-6xl md:text-9xl font-black leading-[0.8] tracking-tighter uppercase opacity-0">
+                        Sculpter <br>
+                        <span class="text-[#ff8c00] italic">le vide.</span>
+                    </h2>
+                </div>
+                <div class="flex-1 pb-4">
+                    <p class="manifeste-item text-xl text-zinc-500 font-light leading-relaxed max-w-md opacity-0">
+                        Basés à <span class="text-black font-bold">Abidjan</span>, nous créons des intersections entre la lumière naturelle et la matière brute.
+                    </p>
+                    <div class="mt-12 flex gap-10">
+                        <div class="counter-box opacity-0">
+                            <p class="text-4xl md:text-6xl font-black counter text-emerald-900" data-target="150">0</p>
+                            <p class="text-[9px] uppercase tracking-widest font-bold text-zinc-400">Projets livrés</p>
+                        </div>
+                        <div class="w-[1px] h-12 bg-zinc-200 manifeste-item opacity-0"></div>
+                        <div class="counter-box opacity-0">
+                            <p class="text-4xl md:text-6xl font-black counter text-emerald-900" data-target="9">0</p>
+                            <p class="text-[9px] uppercase tracking-widest font-bold text-zinc-400">Pays d'expertise</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute -bottom-20 -right-20 opacity-[0.03] select-none pointer-events-none text-black">
+            <h3 class="text-[40vw] font-black leading-none">ARCHI</h3>
+        </div>
+    </section > 
+<section class="py-32 bg-[#fafafa]">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-24">
+            
+            <div class="project-card group cursor-pointer" data-tilt data-tilt-max="5">
+                <div class="relative overflow-hidden rounded-[2.5rem] aspect-[4/5] shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200" 
+                         class="h-full w-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <div class="mt-8 flex justify-between items-center">
+                    <h4 class="text-2xl font-black uppercase text-black tracking-tighter">Résidence Quartz</h4>
+                    <span class="h-[1px] flex-grow mx-6 bg-zinc-300"></span>
+                    <span class="text-[#ff8c00] font-bold">2025</span>
+                </div>
+            </div>
+
+            <div class="project-card group cursor-pointer mt-0 md:mt-40" data-tilt data-tilt-max="5">
+                <div class="relative overflow-hidden rounded-[2.5rem] aspect-[4/5] shadow-2xl">
+                    <img src="https://koffi-diabate.com/wp-content/uploads/elementor/thumbs/PavillonTere-aloreto-0509-pfyb095w2s9fnrvexfmshtjd2gu53gxt3fjf1jd6ww.jpg" 
+                         class="h-full w-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105">
+                </div>
+                <div class="mt-8 flex justify-between items-center">
+                    <h4 class="text-2xl font-black uppercase text-black tracking-tighter">Tour Ivoire</h4>
+                    <span class="h-[1px] flex-grow mx-6 bg-zinc-300"></span>
+                    <span class="text-[#ff8c00] font-bold">CIV</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+        <div id="footer"></div>
+
+   <script>
+       gsap.registerPlugin(ScrollTrigger);
+
+const tl = gsap.timeline({
+    scrollTrigger: {
+        trigger: "#viewport",
+        start: "top top",
+        end: "+=300%", 
+        scrub: 1.5,
+        pin: true,
+     pinSpacing: true,
+     
+        anticipatePin: 1
+    }
+});
+
+
+tl.to("#main-house", { 
+    scale: 4, 
+    filter: "brightness(0.2) blur(10px)", 
+    duration: 3, 
+    ease: "power2.inOut" 
+})
+  .to("#entry-text", { opacity: 0, y: -50, duration: 1.5 }, "<")
+  .to("#entry-section", { opacity: 0, pointerEvents: "none", duration: 1 });
+
+tl.to("#room-1", { opacity: 1, duration: 2 })
+  .from("#room-1 .room-title", { y: 100, opacity: 0, duration: 1.5 }, "-=1");
+
+
+tl.to("#room-1", { 
+    scale: 1.2, 
+    opacity: 0, 
+    duration: 3, 
+    ease: "power2.in" 
+})
+  .to("#room-2", { opacity: 1, duration: 2 }, "-=1.5")
+  .from("#room-2 .room-title", { x: -100, opacity: 0, duration: 1.5 }, "-=1");
+
+
+tl.to("#room-2", { 
+    y: "-30%", 
+    opacity: 0, 
+    duration: 2 
+});
+
+
+const manifesteTl = gsap.timeline({
+    scrollTrigger: {
+        trigger: "#manifeste",
+        start: "top 80%", 
+        toggleActions: "play none none none"
+    }
+});
+
+manifesteTl.fromTo(".manifeste-item", 
+    { y: 50, opacity: 0 }, 
+    { y: 0, opacity: 1, duration: 1, stagger: 0.2, ease: "power4.out" }
+);
+
+manifesteTl.fromTo(".counter-box", 
+    { rotationX: -90, z: -100, opacity: 0 }, 
+    { rotationX: 0, z: 0, opacity: 1, duration: 1.2, stagger: 0.3, ease: "back.out(1.7)" }, 
+    "-=0.5"
+);
+
+const counters = document.querySelectorAll('.counter');
+counters.forEach(counter => {
+    const target = +counter.getAttribute('data-target');
+    manifesteTl.to(counter, {
+        innerText: target,
+        duration: 2,
+        snap: { innerText: 1 },
+        ease: "power1.inOut"
+    }, "-=1");
+});
+   </script>
+</body>
+</html>
